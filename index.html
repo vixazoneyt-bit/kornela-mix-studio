@@ -14,7 +14,7 @@ input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;curs
 .track{display:grid;grid-template-columns:25px 1fr auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #493019}.track:last-child{border:0}.trackname{font-size:13px;overflow-wrap:anywhere}.trackmeta{font-size:11px;color:var(--muted)}.track button{padding:7px 9px;font-size:12px}
 .notice{background:#21160b;border-left:3px solid var(--pink);padding:10px 12px;border-radius:8px;color:#f2dfc8;font-size:12px;line-height:1.5}
 .bar{height:7px;border-radius:8px;background:#382515;overflow:hidden;margin-top:9px}.bar span{display:block;background:var(--pink);height:100%;width:0}
-.big{font-size:25px;font-weight:850;color:#ffad33}.hidden{display:none!important}.project{background:#100d09;border:1px solid #70400d;border-radius:10px;padding:10px;margin-top:8px}
+.big{font-size:25px;font-weight:850;color:#ffad33}.hidden{display:none!important}.manual-section{display:none!important}.project{background:#100d09;border:1px solid #70400d;border-radius:10px;padding:10px;margin-top:8px}
 footer{text-align:center;color:#a88a68;font-size:11px;padding:20px}.step-check{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;margin-right:7px;border-radius:50%;border:1px solid #80501d;color:transparent;font-size:13px;vertical-align:middle}.step-check.done{background:#20a65a;border-color:#20a65a;color:#fff;box-shadow:0 0 10px #20a65a66}
 @media(min-width:700px){.grid{grid-template-columns:1fr 1fr;gap:12px}.grid .card{margin:12px 0}.drive-tools-grid{grid-template-columns:1fr 1fr;gap:12px}.drive-tools-grid>.card{margin:12px 0}}
 </style></head>
@@ -24,11 +24,11 @@ footer{text-align:center;color:#a88a68;font-size:11px;padding:20px}.step-check{d
 <h1>KORNELA MIX STUDIO 🎧</h1><p class="muted small">Automatyczne mixy i animacje pobierane z Google Drive.</p>
 <div class="drive-tools-grid">
 <section class="card"><h2>☁️ Automatyczny mix z Google Drive</h2><p class="small muted">Folder MUZYKA · losowy wybór 38 utworów · crossfade 5 sekund.</p><div class="row" style="flex-wrap:wrap"><button id="driveConnect" type="button">Połącz Google Drive</button><span id="driveAccountStatus" class="small muted">Nie połączono</span></div><p id="driveFolderInfo" class="small muted">Biblioteka MUZYKA nie została jeszcze sprawdzona.</p><button id="driveAutoMix" type="button" disabled style="width:100%">▶ Utwórz automatyczny mix i film</button><p id="driveMixStatus" class="small muted" aria-live="polite">Połącz Google Drive, aby rozpocząć.</p></section>
-<section class="card"><h2>🎞️ Animacje z Google Drive</h2><p class="small muted">Folder ANIMACJE · 4–5 losowych plików MP4, całe klipy i fragmenty.</p><div class="row" style="flex-wrap:wrap"><button id="driveAnimConnect" type="button">Połącz Google Drive</button><span id="driveAnimAccount" class="small muted">Nie połączono</span></div><button id="driveAnimLoad" type="button" disabled style="width:100%;margin-top:10px">↻ Wczytaj losowe animacje</button><p id="driveAnimStatus" class="small muted" aria-live="polite">Folder ANIMACJE nie został jeszcze sprawdzony.</p></section></div><p class="muted small">Muzyka, projekty i pliki robocze są przechowywane na tym urządzeniu.</p>
+<section class="card"><h2>🎞️ Animacje z Google Drive</h2><p class="small muted">Folder KORNELA · 4–5 losowych plików MP4, całe klipy i fragmenty.</p><div class="row" style="flex-wrap:wrap"><button id="driveAnimConnect" type="button">Połącz Google Drive</button><span id="driveAnimAccount" class="small muted">Nie połączono</span></div><button id="driveAnimLoad" type="button" disabled style="width:100%;margin-top:10px">↻ Wczytaj losowe animacje</button><p id="driveAnimStatus" class="small muted" aria-live="polite">Folder KORNELA nie został jeszcze sprawdzony.</p></section></div><p class="muted small">Muzyka, projekty i pliki robocze są przechowywane na tym urządzeniu.</p>
 <div id="projectCompat" hidden><button id="newProject" type="button"></button><input id="projectName" type="text"><div id="projects"></div><p id="projectStatus"></p></div>
 
 
-<section class="card"><h2><span class="step-check" id="step1Check">✓</span>1. Utwory muzyczne</h2>
+<section class="card manual-section" aria-hidden="true"><h2><span class="step-check" id="step1Check">✓</span>1. Utwory muzyczne</h2>
 <div class="row" style="flex-wrap:wrap"><label class="pick">＋ Dodaj wiele plików audio<input id="audioFiles" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg" multiple></label>
 <label class="pick secondary" style="margin-left:7px">♫ Gotowy mix<input id="readyMixFile" type="file" accept="audio/mpeg,.mp3"></label></div><p id="readyMixStatus" class="small muted" style="width:100%;margin:8px 0 0">Wybierz gotowy mix MP3.</p>
 <div id="tracks" class="muted small" style="padding:14px 0">Brak utworów w projekcie.</div>
@@ -40,7 +40,7 @@ footer{text-align:center;color:#a88a68;font-size:11px;padding:20px}.step-check{d
 <button id="downloadAudio" class="secondary hidden" style="width:100%">⇩ Pobierz mix MP3</button>
 
 </section></div>
-<section class="card"><h2><span class="step-check" id="step3Check">✓</span>3. Tło filmu</h2>
+<section class="card manual-section" aria-hidden="true"><h2><span class="step-check" id="step3Check">✓</span>3. Tło filmu</h2>
 <div class="row" style="flex-wrap:wrap"><label class="pick">▣ Wgraj gotową animację MP4<input id="videoFile" type="file" accept="video/mp4,video/*"></label><label class="pick" style="background:linear-gradient(100deg,#ff9a00,#c94b00)">▧ Wgraj gotowy obraz<input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp,image/*"></label></div>
 <p class="small muted" id="videoInfo">Nie dodano animacji ani obrazu.</p>
 
