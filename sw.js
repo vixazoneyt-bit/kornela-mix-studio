@@ -1,4 +1,4 @@
-const CACHE="kornela-mix-v6";
+const CACHE="kornela-mix-v7";
 const CORE=["./","./index.html","./app.js","./drive-mix.js","./drive-animation.js","./mp3-worker.js","./manifest.webmanifest","./icon.svg"];
 self.addEventListener("install",e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(CORE);await self.skipWaiting()})()));
 self.addEventListener("activate",e=>e.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(x=>x.startsWith("kornela-mix-")&&x!==CACHE).map(x=>caches.delete(x)));await self.clients.claim()})()));
