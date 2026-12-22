@@ -24,7 +24,7 @@ footer{text-align:center;color:#a88a68;font-size:11px;padding:20px}.step-check{d
 <h1>KORNELA MIX STUDIO 🎧</h1><p class="muted small">Automatyczne mixy i animacje pobierane z Google Drive.</p>
 <div class="drive-tools-grid">
 <section class="card"><h2>☁️ Automatyczny mix z Google Drive</h2><p class="small muted">Folder MUZYKA · losowy wybór 38 utworów · crossfade 5 sekund.</p><div class="row" style="flex-wrap:wrap"><button id="driveConnect" type="button">Połącz Google Drive</button><span id="driveAccountStatus" class="small muted">Nie połączono</span></div><p id="driveFolderInfo" class="small muted">Biblioteka MUZYKA nie została jeszcze sprawdzona.</p><button id="driveAutoMix" type="button" disabled style="width:100%">▶ Utwórz automatyczny mix i film</button><p id="driveMixStatus" class="small muted" aria-live="polite">Połącz Google Drive, aby rozpocząć.</p></section>
-<section class="card"><h2>🎞️ Animacje z Google Drive</h2><p class="small muted">Folder KORNELA · 4–5 losowych plików MP4, całe klipy i fragmenty.</p><div class="row" style="flex-wrap:wrap"><button id="driveAnimConnect" type="button">Połącz Google Drive</button><span id="driveAnimAccount" class="small muted">Nie połączono</span></div><button id="driveAnimLoad" type="button" disabled style="width:100%;margin-top:10px">↻ Wczytaj losowe animacje</button><p id="driveAnimStatus" class="small muted" aria-live="polite">Folder KORNELA nie został jeszcze sprawdzony.</p></section></div><p class="muted small">Muzyka, projekty i pliki robocze są przechowywane na tym urządzeniu.</p>
+<section class="card"><h2>🎞️ Animacje z Google Drive</h2><p class="small muted">Folder KORNELA · 4–5 losowych plików MP4, całe klipy i fragmenty.</p><div class="row" style="flex-wrap:wrap"><button id="driveAnimConnect" type="button">Połącz Google Drive</button><span id="driveAnimAccount" class="small muted">Nie połączono</span></div><button id="driveAnimLoad" type="button" disabled style="width:100%;margin-top:10px">↻ Wczytaj losowe animacje</button><p id="driveAnimStatus" class="small muted" aria-live="polite">Folder KORNELA nie został jeszcze sprawdzony.</p></section></div>
 <div id="projectCompat" hidden><button id="newProject" type="button"></button><input id="projectName" type="text"><div id="projects"></div><p id="projectStatus"></p></div>
 
 
@@ -35,7 +35,7 @@ footer{text-align:center;color:#a88a68;font-size:11px;padding:20px}.step-check{d
 <div class="row between"><span class="small muted">Długość crossfade</span><b class="big"><span id="fadeVal">8</span>s</b></div><input id="fade" type="range" min="0" max="20" value="8">
 <p class="small muted" style="margin-top:12px">Głośność jest wyrównywana automatycznie. Eksport MP3: 320 kb/s.</p>
 </section>
-<section class="card"><h2><span class="step-check" id="step2Check">✓</span>2. Gotowy mix MP3</h2><div class="row between"><span class="muted small">Przewidywana długość</span><b id="duration">—</b></div>
+<section class="card"><h2><span class="step-check" id="step2Check">✓</span>Gotowy mix MP3</h2><div class="row between"><span class="muted small">Przewidywana długość</span><b id="duration">—</b></div>
 <button id="makeAudio" style="width:100%;margin-top:14px" disabled>♫ Utwórz mix MP3</button><div class="bar"><span id="audioBar"></span></div><p id="audioProgressLabel" style="display:block;color:#fff;font-size:13px;font-weight:600;margin:10px 0 4px;min-height:20px" aria-live="polite">Gotowy do eksportu MP3</p>
 <button id="downloadAudio" class="secondary hidden" style="width:100%">⇩ Pobierz mix MP3</button>
 
@@ -47,7 +47,7 @@ footer{text-align:center;color:#a88a68;font-size:11px;padding:20px}.step-check{d
 <video id="preview" controls playsinline muted class="hidden" style="width:100%;max-height:230px;border-radius:12px;background:#08060b;margin-top:10px"></video><img id="imagePreview" alt="Podgląd gotowego obrazu" class="hidden" style="width:100%;max-height:300px;object-fit:contain;border-radius:12px;background:#08060b;margin-top:10px">
 
 </section>
-<section class="card"><h2><span class="step-check" id="step4Check">✓</span>4. Gotowy film MP4</h2>
+<section class="card"><h2><span class="step-check" id="step4Check">✓</span>Gotowy film MP4</h2>
 <div class="row between"><span class="muted small">Format obrazu</span><b>Full HD · 16:9</b></div>
 <button id="makeVideo" style="width:100%;margin-top:14px" disabled>▶ Utwórz film MP4 (szybki eksport)</button><div class="bar"><span id="videoBar"></span></div><p id="videoStatus" class="small muted">Najpierw utwórz mix MP3 i dodaj animację.</p>
 <div class="project" style="margin-top:10px"><div class="row between"><span class="small muted">Faktyczny czas renderowania</span><b id="videoTimerActual">00:00</b></div><div class="row between" style="margin-top:7px"><span class="small muted">Szacowany czas do końca</span><b id="videoTimerEstimate">—</b></div></div>
