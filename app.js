@@ -142,7 +142,7 @@ $("#makeAudio").onclick=async()=>{
   for(let i=0;i<tracks.length;i++){
    const track=tracks[i];$("#audioBar").style.width=(2+18*i/tracks.length)+"%";
    $("#audioProgressLabel").textContent="Odczytywanie utworu "+(i+1)+" z "+tracks.length+" · "+Math.round(2+18*i/tracks.length)+"%";
-   const decoded=await audioCtx.decodeAudioData(await track.file.arrayBuffer());
+   let decoded;try{decoded=await audioCtx.decodeAudioData(await track.file.arrayBuffer())}catch(decodeError){throw new Error("Nie można odczytać utworu „"+track.name+"” (typ: "+(track.file.type||"nieznany")+", rozmiar: "+(track.file.size/1048576).toFixed(1)+" MB). Plik może być uszkodzony lub nie być prawidłowym MP3.")}
    const left=decoded.getChannelData(0),right=decoded.numberOfChannels>1?decoded.getChannelData(1):left;
    const transfer=[left.buffer];if(right.buffer!==left.buffer)transfer.push(right.buffer);
    worker.postMessage({type:"track",index:i,left:left.buffer,right:right.buffer,length:decoded.length,duration:decoded.duration},transfer);
