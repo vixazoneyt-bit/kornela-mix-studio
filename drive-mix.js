@@ -40,8 +40,8 @@ async function findMusicFolder(){
  musicFolder=matches[0];status("Folder MUZYKA znaleziony. Sprawdzam pliki MP3…");
  const files=await listMp3(musicFolder.id);
  el("driveFolderInfo").textContent="Stała biblioteka: MUZYKA · "+files.length+" plików MP3.";
- el("driveAutoMix").disabled=files.length<38||!token||busy;
- if(files.length<38)throw new Error("Folder MUZYKA zawiera tylko "+files.length+" plików MP3. Potrzeba co najmniej 38.");
+ el("driveAutoMix").disabled=files.length<16||!token||busy;
+ if(files.length<16)throw new Error("Folder MUZYKA zawiera tylko "+files.length+" plików MP3. Potrzeba co najmniej 16.");
  return files;
 }
 async function listMp3(folderId){
@@ -65,9 +65,9 @@ async function markDriveFilesUsed(ids){
 function chooseFiles(files,history){
  const map=new Map(history.map(item=>[item.id,item.lastUsed||0]));
  const unused=files.filter(file=>!map.has(file.id));
- if(unused.length>=38)return shuffle(unused).slice(0,38);
+ if(unused.length>=16)return shuffle(unused).slice(0,16);
  const oldest=files.filter(file=>map.has(file.id)).sort((a,b)=>(map.get(a.id)||0)-(map.get(b.id)||0));
- return shuffle([...unused,...oldest.slice(0,38-unused.length)]);
+ return shuffle([...unused,...oldest.slice(0,16-unused.length)]);
 }
 async function downloadFile(file,index,total){
  const response=await fetch("https://www.googleapis.com/drive/v3/files/"+encodeURIComponent(file.id)+"?alt=media",{headers:{Authorization:"Bearer "+token}});
@@ -94,16 +94,16 @@ async function startAutoMix(){
   if(!token)await getToken();
   status("Sprawdzam bibliotekę MUZYKA…");
   const files=await listMp3(musicFolder.id);
-  if(files.length<38)throw new Error("Folder MUZYKA zawiera tylko "+files.length+" plików MP3. Potrzeba co najmniej 38.");
+  if(files.length<16)throw new Error("Folder MUZYKA zawiera tylko "+files.length+" plików MP3. Potrzeba co najmniej 16.");
   const history=await getHistory(),chosen=chooseFiles(files,history);
-  if(chosen.length!==38)throw new Error("Nie udało się wybrać dokładnie 38 utworów.");
+  if(chosen.length!==16)throw new Error("Nie udało się wybrać dokładnie 16 utworów.");
   const tracks=[];
-  for(let i=0;i<chosen.length;i++)tracks.push(await downloadFile(chosen[i],i+1,38));
+  for(let i=0;i<chosen.length;i++)tracks.push(await downloadFile(chosen[i],i+1,16));
   if(!project)newProject();
   project.tracks=tracks;project.fade=5;project.audioOutput=null;project.audioDuration=0;project.audioDownloaded=false;project.videoOutput=null;project.videoSaved=false;project.videoDownloaded=false;project.driveSelectionIds=chosen.map(f=>f.id);
   el("fade").value="5";el("fadeVal").textContent="5";renderTracks();updateStepChecks();
-  el("audioBar").style.width="0%";el("audioProgressLabel").textContent="Pobrano 38 utworów. Rozpoczynam automatyczny render…";
-  status("Pobrano 38 utworów. Renderowanie MP3 rozpoczęte.");
+  el("audioBar").style.width="0%";el("audioProgressLabel").textContent="Pobrano 16 utworów. Rozpoczynam automatyczny render…";
+  status("Pobrano 16 utworów. Renderowanie MP3 rozpoczęte.");
   const audioResult=await new Promise(resolve=>{
    const label=el("audioProgressLabel");
    const observer=new MutationObserver(()=>{if(label.textContent.includes("Gotowy mix MP3")||label.textContent.startsWith("Błąd eksportu MP3")){observer.disconnect();resolve(label.textContent)}});
