@@ -35,13 +35,13 @@ async function listAll(q,fields){
  return items;
 }
 async function findMusicFolder(){
- const matches=await listAll("mimeType='application/vnd.google-apps.folder' and name='MUZYKA' and trashed=false","id,name");
- if(matches.length!==1)throw new Error(matches.length?"Na Dysku znaleziono więcej niż jeden folder o nazwie MUZYKA. Zostaw jeden folder o tej nazwie.":"Nie znaleziono folderu MUZYKA na Dysku Google.");
- musicFolder=matches[0];status("Folder MUZYKA znaleziony. Sprawdzam pliki MP3…");
+ const matches=await listAll("mimeType='application/vnd.google-apps.folder' and name='MUZYKA KORNELA' and trashed=false","id,name");
+ if(matches.length!==1)throw new Error(matches.length?"Na Dysku znaleziono więcej niż jeden folder o nazwie MUZYKA KORNELA. Zostaw jeden folder o tej nazwie.":"Nie znaleziono folderu MUZYKA KORNELA na Dysku Google.");
+ musicFolder=matches[0];status("Folder MUZYKA KORNELA znaleziony. Sprawdzam pliki MP3…");
  const files=await listMp3(musicFolder.id);
- el("driveFolderInfo").textContent="Stała biblioteka: MUZYKA · "+files.length+" plików MP3.";
+ el("driveFolderInfo").textContent="Stała biblioteka: MUZYKA KORNELA · "+files.length+" plików MP3.";
  el("driveAutoMix").disabled=files.length<18||!token||busy;
- if(files.length<18)throw new Error("Folder MUZYKA zawiera tylko "+files.length+" plików MP3. Potrzeba co najmniej 18.");
+ if(files.length<18)throw new Error("Folder MUZYKA KORNELA zawiera tylko "+files.length+" plików MP3. Potrzeba co najmniej 18.");
  return files;
 }
 async function listMp3(folderId){
@@ -80,7 +80,7 @@ async function downloadFile(file,index,total){
 }
 async function startAutoMix(){
  if(busy)return;
- if(!musicFolder){status("Nie znaleziono stałego folderu MUZYKA.");return}
+ if(!musicFolder){status("Nie znaleziono stałego folderu MUZYKA KORNELA.");return}
  setBusy(true);
  try{
   const nextNumber=Math.max(9,Number(localStorage.getItem("kornela_trans_next_number")||9));
@@ -92,11 +92,11 @@ async function startAutoMix(){
   }
   await appReady;
   if(!token)await getToken();
-  status("Sprawdzam bibliotekę MUZYKA…");
+  status("Sprawdzam bibliotekę MUZYKA KORNELA…");
   const files=await listMp3(musicFolder.id);
-  if(files.length<18)throw new Error("Folder MUZYKA zawiera tylko "+files.length+" plików MP3. Potrzeba co najmniej 18.");
+  if(files.length<18)throw new Error("Folder MUZYKA KORNELA zawiera tylko "+files.length+" plików MP3. Potrzeba co najmniej 18.");
   const history=await getHistory(),chosen=chooseFiles(files,history);
-  if(chosen.length!==18)throw new Error("Nie udało się wybrać dokładnie 16 utworów.");
+  if(chosen.length!==18)throw new Error("Nie udało się wybrać dokładnie 18 utworów.");
   const tracks=[];
   for(let i=0;i<chosen.length;i++)tracks.push(await downloadFile(chosen[i],i+1,18));
   if(!project)newProject();
