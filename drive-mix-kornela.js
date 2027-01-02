@@ -137,6 +137,8 @@ el("driveConnect").addEventListener("click",async()=>{
  finally{el("driveConnect").disabled=false}
 });
 window.markDriveFilesUsed=markDriveFilesUsed;
+window.refreshDriveMusicCount=async()=>{try{if(!token)await getToken(true);el("driveAccountStatus").textContent="Połączono z Google Drive";await findMusicFolder();return true}catch(error){status("Nie udało się odświeżyć biblioteki: "+(error?.message||String(error)));return false}};
+el("driveMusicRefresh")?.addEventListener("click",async()=>{const b=el("driveMusicRefresh");b.disabled=true;status("Aktualizuję liczbę plików MP3 na Dysku…");await window.refreshDriveMusicCount();b.disabled=false});
 el("driveAutoMix").addEventListener("click",startAutoMix);
 // Reconnect silently on app start when the user has already granted Drive access.
 (async()=>{try{await getToken();el("driveAccountStatus").textContent="Połączono automatycznie z Google Drive";await findMusicFolder()}catch(e){status("Aby używać automatycznego mixu, połącz Google Drive jeden raz.")}finally{window.dispatchEvent(new Event("vixaria-drive-auth-attempted"))}})();
