@@ -45,8 +45,18 @@ async function findMusicFolder(){
  return files;
 }
 async function listMp3(folderId){
- const files=await listAll("'"+folderId.replace(/'/g,"\\'")+"' in parents and trashed=false","id,name,mimeType,size,modifiedTime");
- return files.filter(f=>/\.mp3$/i.test(f.name)&&f.mimeType!=="application/vnd.google-apps.folder");
+ const files=await listAll("'"+folderId.replace(/'/g,"\\'")+"' in parents and trashed=false","id,name,mimeType,size,modifiedTime,shortcutDetails");
+ const resolved=[];
+ for(const file of files){
+  if(file.mimeType==="application/vnd.google-apps.folder")continue;
+  let item=file;
+  if(file.mimeType==="application/vnd.google-apps.shortcut"&&file.shortcutDetails?.targetId){
+   try{item=await api("https://www.googleapis.com/drive/v3/files/"+encodeURIComponent(file.shortcutDetails.targetId)+"?fields=id,name,mimeType,size,modifiedTime")}
+   catch(error){console.warn("Nie udało się odczytać skrótu do pliku muzycznego:",file.name,error);continue}
+  }
+  if(/\\.mp3$/i.test(item.name||"")||item.mimeType==="audio/mpeg")resolved.push(item);
+ }
+ return [...new Map(resolved.map(file=>[file.id,file])).values()];
 }
 function shuffle(items){
  const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a;
